@@ -1,4 +1,4 @@
-# residential-pm-mass-balance-mlp
+# indoor-pm-neural networks-mass balance model
 Reproducible pipeline for modeling indoor particulate matter using mass balance and neural networks.
 # Hybrid Modeling of Particulate Matter in Residences
 
