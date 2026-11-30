@@ -1,4 +1,4 @@
-# Integrating neural networks with a mass balance model to estimate particulate matter infiltration factors in residential environments /indoor-pm-neural networks-mass balance model
+# Integrating neural networks with a mass balance model to estimate particulate matter infiltration factors in residential environments / indoor-pm-neural networks-mass balance model
 
 This repository contains the Python scripts used for data acquisition, preprocessing, and modeling of indoor/outdoor particulate matter concentrations (PM1, PM2.5, and PM10.
 
