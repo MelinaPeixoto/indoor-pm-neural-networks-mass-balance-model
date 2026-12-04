@@ -1,5 +1,7 @@
 # indoor-pm-neural networks-mass balance model
 Reproducible pipeline for modeling indoor particulate matter using mass balance and neural networks.
+<img width="1920" height="819" alt="graphical_abstract_Artigo2" src="https://github.com/user-attachments/assets/b58f6645-a3dd-48bc-ad6c-7e5b388f9b27" />
+
 # Hybrid Modeling of Particulate Matter in Residences
 
 Selected code and results associated with **Article 2, version 15**, concerning the modeling of indoor particulate matter concentrations and infiltration parameters in residential environments. The analysis covers three residences (R5, R6, and R7) and three size fractions: PM₁, PM₂.₅, and PM₁₀.
@@ -10,7 +12,7 @@ Selected code and results associated with **Article 2, version 15**, concerning 
 
 This study compares a mass balance model (MBM) with a hybrid model that integrates the MBM with a multilayer perceptron (MLP) neural network (MBM + MLP). This repository contains the execution notebooks, verification and consolidation scripts, a set of tables, and one selected figure.
 
-Protocols A and B are evaluated. The bootstrap consolidation—comprising **1,000 replicates**—included in this package pertains to the nine scenarios of **Protocol B**. The point predictions utilized are derived from a set of three random seeds: `123`, `456`, and `789`. This consolidation retains 600 existing replicates and adds 400 more; it does not constitute a complete retraining of the point models.
+Protocols A and B are evaluated. The bootstrap consolidation—comprising **1,000 replicates**—included in this package pertains to the nine scenarios of **Protocol B**. The point predictions utilized are derived from a set of three random seeds: '42', `123`, `2024`, '31415' and `777`. This consolidation retains 600 existing replicates and adds 400 more; it does not constitute a complete retraining of the point models.
 
 Training and validation metrics associated with the final, readjusted models should be interpreted with this readjustment in mind; they do not represent an independent evaluation. The test set has already been accessed in previous analyses. For details on provenance and limitations, please refer to [docs/RASTREABILIDADE.md](docs/RASTREABILIDADE.md).
 
@@ -18,8 +20,8 @@ Training and validation metrics associated with the final, readjusted models sho
 
 - `notebooks/`: Includes the original notebook (containing 600 replicates) and a version configured for 1,000 replicates. The 1,000-run replication was not executed in its entirety from start to finish.
 - `scripts/`: local checkpoint import, metric auditing, replica verification, consolidation, and generation of tables and figures.
-- `resultados/tabelas/`: selected tables, including the consolidation of 1,000 replicas and test metrics for protocol B.
-- `resultados/figuras/`: a selected aggregated figure showing NRMSE (normalized by amplitude) for protocol B.
+- `results/tables/`: selected tables, including the consolidation of 1,000 replicas and test metrics for protocol B.
+- `results/figures/`: a selected aggregated figure showing NRMSE (normalized by amplitude) for protocol B.
 - `data/`: guidance on data access; does not contain the individual time series.
 - `docs/`: traceability, the environment used for the resumed run, and pending tasks for publication.
 
@@ -30,8 +32,8 @@ File names retain the nomenclature used during the preparation of the paper. The
 The scripts use Python and the libraries listed in `requirements.txt`. The environment in which the run was resumed is documented in [docs/ambiente_retomada_1000.json](docs/ambiente_retomada_1000.json). **A clean, independent installation has not yet been tested**, and the dependencies file does not specify exact versions.
 
 ```bash
-git clone <URL_OF_ARTICLE_REPOSITORY_2>
-cd <REPOSITORY_NAME>
+git clone <https://github.com/MelinaPeixoto/indoor-pm-neural-networks-mass-balance-model/>
+cd <indoor-pm-neural-networks-mass-balance-model>
 python -m venv .venv
 ```
 
@@ -93,4 +95,4 @@ The code license and data terms of use have yet to be defined by the authors. No
 
 **Contact:** insert the name and contact address that the authors wish to make public.
 
-Please consult [docs/PUBLICACAO_PENDENCIAS.md](docs/PUBLICACAO_PENDENCIAS.md) before making the repository public.
+
