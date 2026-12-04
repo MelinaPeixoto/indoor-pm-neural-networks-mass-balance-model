@@ -34,9 +34,9 @@ PURPLEAIR_API_KEY="YOUR_API_READ_KEY_HERE"
 ### 3. Run the Data Acquisition Script
 Execute the provided download script using the exact sensor IDs, time range, and temporal resolution listed below:
 
-* **Sensor Indices:** `[e.g., 123456, 789012, ...]`
-* **Start Date (UTC):** `[YYYY-MM-DD HH:MM:SS]`
-* **End Date (UTC):** `[YYYY-MM-DD HH:MM:SS]`
+* **Sensor Indices:** ` 206351, 206361, 206345, 206347, 206349, 206357]`
+* **Start Date (UTC):** `2022-02-11 00:00:00`
+* **End Date (UTC):** `2022-05-15 23:00:00`
 * **Temporal Resolution (Average):** 60 minutes (hourly)
 * **Requested Fields:** pm1.0_atm, pm2.5_atm, pm10.0_atm, temperature, humidity`
 
@@ -65,8 +65,8 @@ If you use this code or methodology in your research, please cite:
 ```bibtex
 @article{[AuthorYear],
   title={Integrating neural networks with a mass balance model to estimate particulate matter infiltration factors in residential environments},
-  author={[Your Name and Co-authors]},
-  journal={Environmental Modelling & Software},
+  author={Melina B. Peixoto, Neyval C. Reis Jr, Elisa V. Goulart, Bruno Furieri, Jane M. Santos},
+  intended journal={Environmental Modelling & Software},
   year={2026},
   doi={[DOI if available]}
 }
