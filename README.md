@@ -12,7 +12,7 @@ Selected code and results associated with **Article 2, version 15**, concerning 
 
 This study compares a mass balance model (MBM) with a hybrid model that integrates the MBM with a multilayer perceptron (MLP) neural network (MBM + MLP). This repository contains the execution notebooks, verification and consolidation scripts, a set of tables, and one selected figure.
 
-Protocols A and B are evaluated. The bootstrap consolidation—comprising **1,000 replicates**—included in this package pertains to the nine scenarios of **Protocol B**. The point predictions utilized are derived from a set of three random seeds: '42', `123`, `2024`, '31415' and `777`. This consolidation retains 600 existing replicates and adds 400 more; it does not constitute a complete retraining of the point models.
+Protocols A and B are evaluated. The bootstrap consolidation—comprising **1,000 replicates**—included in this package pertains to the nine scenarios of **Protocol B**. The point predictions utilized are derived from a set of three random seeds: `42`, `123`, `2024`, `31415` and `777`. This consolidation retains 600 existing replicates and adds 400 more; it does not constitute a complete retraining of the point models.
 
 Training and validation metrics associated with the final, readjusted models should be interpreted with this readjustment in mind; they do not represent an independent evaluation. The test set has already been accessed in previous analyses. For details on provenance and limitations, please refer to [docs/RASTREABILIDADE.md](docs/RASTREABILIDADE.md).
 
