@@ -92,7 +92,7 @@ The code license and data terms of use have yet to be defined by the authors. No
 ## Citation and contact
 
 **Article:** Integrating neural networks with a mass balance model to estimate particulate matter infiltration factors in residential environments
-**Authors:** Melina B. Peixoto, Neyval C. Reis Jr, Elisa V. Goulart, Bruno Furieri, Jane M. Santos
-**Contact:** 
+**Authors:** Melina B. Peixoto, Neyval C. Reis Jr, Erick G. S. Nascimento, Elisa V. Goulart, Bruno Furieri, Jane M. Santos
+
 
 
