@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 ROOT=Path(__file__).resolve().parent.parent
-SOURCE=ROOT/'resultados_3_sementes_600_MBB'
+SOURCE=ROOT/'resultados_5_sementes_600_MBB'
 TABLE=ROOT/'resultados'/'tabelas'/'Tabela06_metricas_teste_protocolo_B.csv'
 
 def main():
