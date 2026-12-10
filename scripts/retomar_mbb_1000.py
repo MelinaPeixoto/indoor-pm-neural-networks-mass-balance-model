@@ -7,7 +7,7 @@ import pandas as pd
 
 ROOT=Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
-NOTEBOOK=ROOT/'notebooks'/'Pipeline_R5_R7_3_sementes_600_MBB.ipynb'
+NOTEBOOK=ROOT/'notebooks'/'Pipeline_R5_R7_5_sementes_600_MBB.ipynb'
 OUT=ROOT/'resultados_3_sementes_600_MBB'
 cases=[(r,f,'B') for r in ('R5','R6','R7') for f in ('PM1','PM2.5','PM10')]
 
