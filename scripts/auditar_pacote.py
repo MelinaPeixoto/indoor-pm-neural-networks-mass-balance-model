@@ -6,7 +6,7 @@ import sys
 
 root = Path(__file__).resolve().parent.parent
 prohibited = {'.xlsx', '.xls', '.pt', '.pth', '.pkl', '.pickle', '.db', '.zip', '.log'}
-private_dirs = {'resultados_3_sementes_600_MBB', 'substituicoes_artigo', '.git', '__pycache__', '.venv'}
+private_dirs = {'resultados_5_sementes_600_MBB', 'substituicoes_artigo', '.git', '__pycache__', '.venv'}
 problems = []
 for path in root.rglob('*'):
     if not path.is_file() or any(part in private_dirs for part in path.relative_to(root).parts):
