@@ -65,7 +65,7 @@ If you use this code or methodology in your research, please cite:
 ```bibtex
 @article{[AuthorYear],
   title={Integrating neural networks with a mass balance model to estimate particulate matter infiltration factors in residential environments},
-  author={Melina B. Peixoto, Neyval C. Reis Jr, Elisa V. Goulart, Bruno Furieri, Jane M. Santos},
+  author={Melina B. Peixoto, Neyval C. Reis Jr, Erick G. S. Nascimento  Elisa V. Goulart, Bruno Furieri, Jane M. Santos},
   intended journal={Environmental Modelling & Software},
   year={2026},
   doi={[DOI if available]}
