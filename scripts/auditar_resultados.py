@@ -5,15 +5,15 @@ import pandas as pd
 
 ROOT=Path(__file__).resolve().parent.parent
 SOURCE=ROOT/'resultados_5_sementes_600_MBB'
-TABLE=ROOT/'resultados'/'tabelas'/'Tabela06_metricas_teste_protocolo_B.csv'
+TABLE=ROOT/'resuls'/'tables'/'Tabela06_metricas_teste_protocolo_B.csv'
 
 def main():
     if not SOURCE.is_dir():
         raise FileNotFoundError('Dados locais ausentes: execute preparar_dados_locais.py com o checkpoint autorizado.')
-    df=pd.read_csv(SOURCE/'tabelas'/'previsoes_todas.csv')
+    df=pd.read_csv(SOURCE/'tables'/'previsoes_todas.csv')
     df=df[(df.protocol=='B')&(df.period=='test')].copy()
     groups=['residence','fraction','row_index']
-    if not df.groupby(groups).seed.nunique().eq(3).all():
+    if not df.groupby(groups).seed.nunique().eq(5).all():
         raise AssertionError('Há observações sem três sementes distintas.')
     if not df.groupby(groups).C_observed_corrected.nunique(dropna=False).eq(1).all():
         raise AssertionError('A referência difere entre as sementes.')
