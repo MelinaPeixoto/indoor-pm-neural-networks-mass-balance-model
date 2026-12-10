@@ -2,9 +2,9 @@
 
 ## Origem e escopo
 
-A preparação parte do checkpoint `Checkpoint_R5_R7_3sementes_1000MBB_com_tabelas.zip` e dos scripts associados. A integridade da cópia conferida é identificada pelo SHA-256 `16e5143cab9d5f91290b6a55701e8708a6fff6f993b93b357a8b6750fb3831b6`. O checkpoint contém dados individuais e modelos serializados e não acompanha o pacote público preparado.
+A preparação parte do checkpoint `Checkpoint_R5_R7_5sementes_1000MBB_com_tabelas.zip` e dos scripts associados. A integridade da cópia conferida é identificada pelo SHA-256 `16e5143cab9d5f91290b6a55701e8708a6fff6f993b93b357a8b6750fb3831b6`. O checkpoint contém dados individuais e modelos serializados e não acompanha o pacote público preparado.
 
-A execução utiliza previsões pontuais previamente disponíveis para três sementes (123, 456 e 789). Para os nove casos do protocolo B, foram preservadas as 600 réplicas MBB anteriores e produzidas mais 400; os modelos pontuais não foram novamente treinados nessa extensão. O nome histórico da pasta importada contém `600_MBB`, mas os arquivos de réplicas verificados nela contêm 1.000 por caso. Nem todo arquivo histórico dentro de um checkpoint é automaticamente atualizado: use as tabelas de 1.000 identificadas abaixo.
+A execução utiliza previsões pontuais previamente disponíveis para cinco sementes (42, 123, 2026, 31415 e 777). Para os nove casos do protocolo B, foram preservadas as 600 réplicas MBB anteriores e produzidas mais 400; os modelos pontuais não foram novamente treinados nessa extensão. O nome histórico da pasta importada contém `600_MBB`, mas os arquivos de réplicas verificados nela contêm 1.000 por caso. Nem todo arquivo histórico dentro de um checkpoint é automaticamente atualizado: use as tabelas de 1.000 identificadas abaixo.
 
 | Material selecionado | Procedência e alcance | Situação |
 |---|---|---|
