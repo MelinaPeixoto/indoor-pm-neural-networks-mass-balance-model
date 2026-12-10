@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
-DIRECTORY = 'resultados_3_sementes_600_MBB'
+DIRECTORY = 'resultados_5_sementes_600_MBB'
 EXPECTED_SHA256 = '16e5143cab9d5f91290b6a55701e8708a6fff6f993b93b357a8b6750fb3831b6'
 MAX_BYTES = 250_000_000
 
