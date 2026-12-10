@@ -17,7 +17,7 @@ for notebook in (root / 'notebooks').glob('*.ipynb'):
     obj = json.loads(notebook.read_text(encoding='utf-8'))
     if any(c.get('outputs') or c.get('execution_count') is not None for c in obj.get('cells', []) if c.get('cell_type') == 'code'):
         problems.append(f'Notebook contém saídas de execução: {notebook.name}')
-summary = root / 'resultados/tabelas/Tabela03_bootstrap_Finf_kprime_1000.csv'
+summary = root / 'resuls/tables/Tabela03_bootstrap_Finf_kprime_1000.csv'
 with summary.open(encoding='utf-8-sig', newline='') as f:
     rows = list(csv.DictReader(f))
 if len(rows) != 9:
