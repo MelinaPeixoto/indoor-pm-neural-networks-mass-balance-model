@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-ROOT=Path(__file__).resolve().parent.parent;IN=ROOT/'resultados_3_sementes_600_MBB';OUT=ROOT/'substituicoes_artigo';FIG=OUT/'figuras';TAB=OUT/'tabelas'
+ROOT=Path(__file__).resolve().parent.parent;IN=ROOT/'resultados_5_sementes_600_MBB';OUT=ROOT/'substituicoes_artigo';FIG=OUT/'figuras';TAB=OUT/'tabelas'
 FIG.mkdir(parents=True,exist_ok=True);TAB.mkdir(parents=True,exist_ok=True)
 R=('R5','R6','R7');F=('PM1','PM2.5','PM10');pretty={'PM1':r'PM$_1$','PM2.5':r'PM$_{2.5}$','PM10':r'PM$_{10}$'}
 BLUE='#176bb2';GREEN='#16935c';ORANGE='#e17d22';BLACK='#222222'
@@ -17,7 +17,7 @@ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.titlesize':
 raw=pd.read_csv(IN/'tabelas/previsoes_todas.csv');raw=raw[raw.protocol.eq('B')].copy()
 keys=['residence','fraction','period','row_index']
 d=raw.groupby(keys,as_index=False).agg(observed=('C_observed_corrected','first'),mbm=('MBM','first'),hybrid=('MBM_MLP','mean'),finf=('Finf_MLP','mean'),finf_sd=('Finf_MLP','std'),finf_mbm=('Finf_MBM','first'),n_seeds=('seed','nunique'))
-assert d.n_seeds.eq(3).all()
+assert d.n_seeds.eq(5).all()
 assert not d[['observed','mbm','hybrid','finf']].isna().any().any()
 frames=[]
 for r in R:
