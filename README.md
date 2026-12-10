@@ -12,7 +12,7 @@ Selected code and results associated with **Article 2, version 15**, concerning 
 
 This study compares a mass balance model (MBM) with a hybrid model that integrates the MBM with a multilayer perceptron (MLP) neural network (MBM + MLP). This repository contains the execution notebooks, verification and consolidation scripts, a set of tables, and one selected figure.
 
-Protocols A and B are evaluated. The bootstrap consolidation—comprising **1,000 replicates**—included in this package pertains to the nine scenarios of **Protocol B**. The point predictions utilized are derived from a set of three random seeds: `42`, `123`, `2024`, `31415` and `777`. This consolidation retains 600 existing replicates and adds 400 more; it does not constitute a complete retraining of the point models.
+Protocols A and B are evaluated. The bootstrap consolidation—comprising **1,000 replicates**—included in this package pertains to the nine scenarios of **Protocol B**. The point predictions utilized are derived from a set of five random seeds: `42`, `123`, `2024`, `31415` and `777`. This consolidation retains 600 existing replicates and adds 400 more; it does not constitute a complete retraining of the point models.
 
 Training and validation metrics associated with the final, readjusted models should be interpreted with this readjustment in mind; they do not represent an independent evaluation. The test set has already been accessed in previous analyses. For details on provenance and limitations, please refer to [docs/RASTREABILIDADE.md](docs/RASTREABILIDADE.md).
 
@@ -55,10 +55,10 @@ Replace the placeholders within `< >` with the actual repository URL and name. T
 
 ## Verification from an authorized checkpoint
 
-Individual series and serialized models are not included in this package. The audit below requires an authorized copy of the file `Checkpoint_R5_R7_3sementes_1000MBB_com_tabelas.zip`. The script verifies the expected SHA-256 hash and imports the data into a folder ignored by Git. Serialized models should only be loaded from trusted sources.
+Individual series and serialized models are not included in this package. The audit below requires an authorized copy of the file `Checkpoint_R5_R7_5sementes_1000MBB_com_tabelas.zip`. The script verifies the expected SHA-256 hash and imports the data into a folder ignored by Git. Serialized models should only be loaded from trusted sources.
 
 ```bash
-python scripts/preparar_dados_locais.py /path/to/Checkpoint_R5_R7_3sementes_1000MBB_com_tabelas.zip
+python scripts/preparar_dados_locais.py /path/to/Checkpoint_R5_R7_5sementes_1000MBB_com_tabelas.zip
 python scripts/auditar_resultados.py
 python scripts/retomar_mbb_1000.py verify
 python scripts/consolidar_mbb_1000.py
