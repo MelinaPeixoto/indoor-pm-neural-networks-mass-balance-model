@@ -1,0 +1,23 @@
+cff-version: 1.0.0
+message: "If you use this software, please cite the article and the software as below."
+title: "finf-mbm-mlp-R5-R7: hybrid mass-balance and MLP models of the PM infiltration factor"
+type: software
+license: MIT
+authors:
+  - family-names: Peixoto
+    given-names: Melina Barbosa
+    affiliation: "Universidade Federal do Espírito Santo (UFES)"
+    # orcid: "https://orcid.org/TODO"
+  - family-names: Santos
+    given-names: Jane Meri
+    affiliation: "Universidade Federal do Espírito Santo (UFES)"
+    # orcid: "https://orcid.org/TODO"
+# repository-code: "https://github.com/TODO/finf-mbm-mlp-R5-R7"
+# doi: "TODO (Zenodo)"
+keywords:
+  - indoor air quality
+  - particulate matter
+  - infiltration factor
+  - mass balance model
+  - physics-informed machine learning
+  - multilayer perceptron
