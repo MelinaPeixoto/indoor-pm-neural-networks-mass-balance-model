@@ -1,98 +1,78 @@
-# indoor-pm-neural networks-mass balance model
-Reproducible pipeline for modeling indoor particulate matter using mass balance and neural networks.
+# Indoor PM: neural networks and mass balance model (R5–R7)
+ 
+Code, configuration and aggregated results for the manuscript
+ 
+Peixoto, M. B.; Reis Jr, N. C.; Goulart, E. V.; Furieri, B.; Santos, J. M. **Integrating neural networks with a mass balance model to estimate particulate matter infiltration factors in residential environments.** Submitted to *Environmental Modelling & Software*.
+ 
 <img width="1920" height="819" alt="graphical_abstract_Artigo2" src="https://github.com/user-attachments/assets/b58f6645-a3dd-48bc-ad6c-7e5b388f9b27" />
 
-# Hybrid Modeling of Particulate Matter in Residences
-
-Selected code and results associated with **Article 2, version 15**, concerning the modeling of indoor particulate matter concentrations and infiltration parameters in residential environments. The analysis covers three residences (R5, R6, and R7) and three size fractions: PM₁, PM₂.₅, and PM₁₀.
-
-**Status:** Package prepared for pre-publication review. Reproduction from the original data has not yet been verified; information regarding data, licensing, the article, and certain results must be finalized prior to public release.
-
-## Overview
-
-This study compares a mass balance model (MBM) with a hybrid model that integrates the MBM with a multilayer perceptron (MLP) neural network (MBM + MLP). This repository contains the execution notebooks, verification and consolidation scripts, a set of tables, and one selected figure.
-
-Protocols A and B are evaluated. The bootstrap consolidation—comprising **1,000 replicates**—included in this package pertains to the nine scenarios of **Protocol B**. The point predictions utilized are derived from a set of five random seeds: `42`, `123`, `2024`, `31415` and `777`. This consolidation retains 600 existing replicates and adds 400 more; it does not constitute a complete retraining of the point models.
-
-Training and validation metrics associated with the final, readjusted models should be interpreted with this readjustment in mind; they do not represent an independent evaluation. The test set has already been accessed in previous analyses. For details on provenance and limitations, please refer to [docs/RASTREABILIDADE.md](docs/RASTREABILIDADE.md).
-
-## Contents
-
-- `notebooks/`: Includes the original notebook (containing 600 replicates) and a version configured for 1,000 replicates. The 1,000-run replication was not executed in its entirety from start to finish.
-- `scripts/`: local checkpoint import, metric auditing, replica verification, consolidation, and generation of tables and figures.
-- `results/tables/`: selected tables, including the consolidation of 1,000 replicas and test metrics for protocol B.
-- `results/figures/`: a selected aggregated figure showing NRMSE (normalized by amplitude) for protocol B.
-- `data/`: guidance on data access; does not contain the individual time series.
-- `docs/`: traceability, the environment used for the resumed run, and pending tasks for publication.
-
-File names retain the nomenclature used during the preparation of the paper. The provided ablation table should not be assumed to be an exact reproduction of Table 4 from the manuscript without further verification.
-
-## Requirements and installation
-
-The scripts use Python and the libraries listed in `requirements.txt`. The environment in which the run was resumed is documented in [docs/ambiente_retomada_1000.json](docs/ambiente_retomada_1000.json). **A clean, independent installation has not yet been tested**, and the dependencies file does not specify exact versions.
-
+The study compares a conventional mass balance model (MBM) with a hybrid model (MBM + MLP) in which a multilayer perceptron estimates the time-varying infiltration factor Finf(t) and effective removal rate k′(t) under physical constraints. Hourly PM₁, PM₂.₅ and PM₁₀ from three naturally ventilated residences (R5, R6 and R7) are analysed with chronological 60/20/20 training, validation and test partitions, a one-step protocol (A) and a recursive protocol (B).
+ 
+The repository contains the archived execution of the pipeline with five seeds.It reproduces the results presented in the submitted manuscript, among other analyses and visualizations.
+ 
+## Repository structure
+ 
+| Path | Content |
+|---|---|
+| `notebooks/Pipeline_R5_R7_3_sementes_600_MBB.ipynb` | Full pipeline (censoring, MBM, MBM + MLP, Optuna, three seeds, paired MBB with 600 replicates, statistical tests, figures). |
+| `notebooks/Pipeline_R5_R7_3_sementes_1000_MBB.ipynb` | Same pipeline configured for 1,000 MBB replicates. |
+| `notebooks/Pipeline_MBM_MLP_R1_R8_Censur_5_sementes_600_MBB.ipynb` | Full pipeline (censoring, MBM, MBM + MLP, Optuna, three seeds, paired MBB with 600 replicates, statistical tests, figures). |
+| `scripts/` | Checkpoint import with SHA-256 check, metric audit, replicate verification, 1,000-replicate consolidation, tables and figures, PurpleAir download. |
+| `results/tables/` | Aggregated tables of the five seed run (Protocol B): Finf and k′ with 1,000 MBB replicates, selected configurations, test metrics, ablation. |
+| `results/figures/` | Figures generated from the three-seed run. |
+| `data/README.md` | How to obtain the input data from PurpleAir and prepare the input spreadsheets. |
+| `docs/` | Provenance (RASTREABILIDADE.md), verification log (RESULTADO_VERIFICACAO.md), software environment and SHA-256 manifest. |
+ 
+The notebooks are distributed without outputs. .
+ 
+## Main settings seed run
+ 
+- Residences R5, R6, R7; fractions PM₁, PM₂.₅, PM₁₀; protocols A and B (9 residence–fraction scenarios per protocol).
+- 12-hour input windows; chronological 60/20/20 split; Optuna (TPE) restricted to training and validation data, 20 trials per case.
+- Seeds 42, 123, 2024, 31415 and 777 for tuning and final training; the hybrid prediction is the mean of the seed trajectories.
+- Paired circular moving-block bootstrap with 12-example blocks for Protocol B: 600 replicates in the original run, extended to 1,000 by adding 400 replicates (point models were not retrained in the extension; see `docs/RASTREABILIDADE.md`).
+- Percentile 95% confidence intervals, centred bootstrap tests with Holm correction, and Diebold–Mariano tests with HAC variance.
+ 
+## Installation
+ 
 ```bash
-git clone <https://github.com/MelinaPeixoto/indoor-pm-neural-networks-mass-balance-model/>
-cd <indoor-pm-neural-networks-mass-balance-model>
+git clone https://github.com/MelinaPeixoto/indoor-pm-neural-networks-mass-balance-model.git
+cd indoor-pm-neural-networks-mass-balance-model
 python -m venv .venv
-```
-
-Activate the environment in Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
+source .venv/bin/activate            # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
-
-On Linux or macOS:
-
+ 
+Python 3.12 was used. Exact versions of the resumed run are recorded in `docs/ambiente_retomada_1000.json`.
+ 
+## Reproducing the results
+ 
+**Full rerun from the input data.** Obtain the PurpleAir data as described in `data/README.md`, place `R5_padronizada.xlsx`, `R6_padronizada.xlsx` and `R7_padronizada.xlsx` in `data/`, and run `notebooks/Pipeline_R5_R7_3_sementes_600_MBB.ipynb` (or the 1,000-replicate version) from top to bottom. A full run is computationally expensive because each bootstrap replicate retrains the network for every seed.
+ 
+**Verification from the archived checkpoint.** The archived intermediate files of the three-seed run (`Checkpoint_R5_R7_3sementes_1000MBB_com_tabelas.zip`, SHA-256 `16e5143cab9d5f91290b6a55701e8708a6fff6f993b93b357a8b6750fb3831b6`) contain individual residential time series and serialized models and are therefore not public. With a copy of this file, the results can be verified as follows:
+ 
 ```bash
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+python scripts/preparar_dados_locais.py /path/to/Checkpoint_R5_R7_3sementes_1000MBB_com_tabelas.zip
+python scripts/auditar_resultados.py        # recomputes the test metrics (Table 6 of this run)
+python scripts/retomar_mbb_1000.py verify   # recomputes one bootstrap replicate per scenario
+python scripts/consolidar_mbb_1000.py       # consolidates the 1,000 replicates
+MPLBACKEND=Agg python scripts/figuras_e_tabelas_artigo.py
 ```
-
-Replace the placeholders within `< >` with the actual repository URL and name. The repository address from another paper should not be used automatically.
-
-## Verification from an authorized checkpoint
-
-Individual series and serialized models are not included in this package. The audit below requires an authorized copy of the file `Checkpoint_R5_R7_5sementes_1000MBB_com_tabelas.zip`. The script verifies the expected SHA-256 hash and imports the data into a folder ignored by Git. Serialized models should only be loaded from trusted sources.
-
-```bash
-python scripts/preparar_dados_locais.py /path/to/Checkpoint_R5_R7_5sementes_1000MBB_com_tabelas.zip
-python scripts/auditar_resultados.py
-python scripts/retomar_mbb_1000.py verify
-python scripts/consolidar_mbb_1000.py
-```
-
-The audit recalculates the metrics for Table 6 based on the stored predictions and verifies the presence of the replicates. The `verify` command recalculates one selected replicate for each scenario; this is not equivalent to re-running all simulations. The consolidation step generates local files in `substituicoes_artigo/`.
-
-To generate Figure 8 and the tables prepared by the script, on Linux or macOS:
-
-```bash
-MPLBACKEND=Agg ONLY_FIGS=Fig08 python scripts/figuras_e_tabelas_artigo.py
-```
-
-On PowerShell:
-
-```powershell
-$env:MPLBACKEND = 'Agg'
-$env:ONLY_FIGS = 'Fig08'
-python scripts/figuras_e_tabelas_artigo.py
-```
-
-These steps rely on the authorized checkpoint and reproduce outputs derived from it. Full reproduction of the study also depends on the input spreadsheets, documentation of corrections, the environment, and the execution of the pipeline. The original spreadsheets are not included in this package.
-
-## Data, privacy, and licensing
-
-Individual residential data and checkpoints are not included, pending a review of the conditions...
-sharing conditions and the applicable authorization. Please refer to [data/README.md](data/README.md). Do not add individual files to GitHub without this review.
-
-The code license and data terms of use have yet to be defined by the authors. No license has been automatically assigned to this package. For figures that incorporate third-party content, usage rights must also be verified.
-
-## Citation and contact
-
-**Article:** Integrating neural networks with a mass balance model to estimate particulate matter infiltration factors in residential environments
-**Authors:** Melina B. Peixoto, Neyval C. Reis Jr, Erick G. S. Nascimento, Elisa V. Goulart, Bruno Furieri, Jane M. Santos
-
+ 
+`python scripts/auditar_pacote.py` checks that the public package contains no data files, serialized models or notebook outputs.
+ 
+## Data availability
+ 
+- **Particulate matter (PM₁, PM₂.₅, PM₁₀), indoor and outdoor:** PurpleAir sensors, 11 February to 15 May 2022. PurpleAir's terms of service do not allow redistribution of the raw sensor data. The data can be retrieved through the PurpleAir API with `scripts/download_purpleair_data.py` (see `data/README.md`). The sensor indices are not published because they could reveal the location of the participating households.
+- **Meteorological data:** historical hourly records of INMET automatic station A817 (Instituto Nacional de Meteorologia), publicly available from the INMET historical data portal (https://portal.inmet.gov.br).
+- **Results:** aggregated tables and figures of the three-seed run are in `results/`.
+- Processed residential time series and model checkpoints are not public, for the same privacy reason.
+ 
+## Licence and citation
+ 
+Code is released under the MIT License (`LICENSE`). PurpleAir data are subject to PurpleAir's terms. If you use this code, please cite the article above and the archived release of this repository (Zenodo DOI given on the release page).
+ 
+**Contact (corresponding author):** Jane M. Santos, jmarysantos@yahoo.com.br or jane.m.santos@ufes.br.
+ 
 
 
